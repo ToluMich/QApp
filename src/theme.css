@@ -146,6 +146,15 @@
   animation: modalLift .36s cubic-bezier(.2, .8, .2, 1) both;
 }
 
+@media (min-width: 801px) {
+  .question-modal {
+    width: 90vw;
+    height: 95vh;
+    height: 95dvh;
+    max-height: 95dvh;
+  }
+}
+
 .question-modal-top {
   display: flex;
   justify-content: space-between;
@@ -220,6 +229,13 @@
   letter-spacing: -.065em;
   overflow-wrap: anywhere;
   overflow: hidden;
+}
+
+@media (min-width: 801px) {
+  .question-modal h2 {
+    width: 100%;
+    max-width: none;
+  }
 }
 
 .question-modal-meta {
@@ -2314,6 +2330,25 @@ img, svg {
     max-height: 100svh;
     padding: max(18px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
     border-radius: 0;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .question-modal-top {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    flex: 0 0 auto;
+    padding-block: 4px;
+    background: #fff;
+  }
+
+  .question-modal-copy {
+    max-height: 65svh;
+    min-height: 0;
+    flex: 0 1 auto;
+    align-items: flex-start;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
