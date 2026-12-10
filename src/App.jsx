@@ -574,8 +574,11 @@ function QuestionList({ role }) {
   }, [openQuestion])
   const visible = useMemo(() => questions
     .filter(question => question.status === tab && question.text?.toLowerCase().includes(search.toLowerCase()))
-    .sort((a, b) => new Date(tab === 'answered' ? b.answered_at || b.created_at : b.created_at)
-      - new Date(tab === 'answered' ? a.answered_at || a.created_at : a.created_at)), [questions, tab, search])
+    .sort((a, b) => {
+      const aDate = new Date(tab === 'answered' ? a.answered_at || a.created_at : a.created_at)
+      const bDate = new Date(tab === 'answered' ? b.answered_at || b.created_at : b.created_at)
+      return tab === 'unanswered' ? aDate - bDate : bDate - aDate
+    }), [questions, tab, search])
   const selectedQuestions = questions.filter(question => selectedIds.has(question.id))
   const deviceInfo = openQuestion?.device_info && typeof openQuestion.device_info === 'object' && !Array.isArray(openQuestion.device_info)
     ? openQuestion.device_info
